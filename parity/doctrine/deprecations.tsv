@@ -1,0 +1,17 @@
+# doctrine/deprecations at d4fe3e6fd9bb9e72557a19674f44d8ac7db4c6ca: upstream test	method	status	rust test
+tests/DeprecationTest.php	DeprecationTest::testDeprecation	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationCalledFromOutsideInRoot	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutside	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutsideNotTriggeringFromInside	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutsideNotTriggeringFromInsideClass	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTrackByEnv	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTriggerByEnv	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTriggeredFromNativeCode	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithIgnoredLink	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithIgnoredPackage	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithPsrLogger	pending	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithoutDeduplication	pending	
+tests/DeprecationTest.php	DeprecationTest::testDisableResetsCounts	pending	
+tests/EnvTest.php	EnvTest::testEnvIsTakenIntoAccountWhenCallingEnableTrackingDeprecations	pending	
+tests/VerifyDeprecationsTest.php	VerifyDeprecationsTest::testExpectDeprecationWithIdentifier	pending	
+tests/VerifyDeprecationsTest.php	VerifyDeprecationsTest::testExpectNoDeprecationWithIdentifier	pending	

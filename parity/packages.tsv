@@ -1,0 +1,5 @@
+# The release of doctrine/deprecations that symfony/demo f42980c installs (its
+# composer.lock).
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/deprecations	1.1.6	d4fe3e6fd9bb9e72557a19674f44d8ac7db4c6ca	https://github.com/doctrine/deprecations.git
