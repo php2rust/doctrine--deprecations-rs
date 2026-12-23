@@ -15,6 +15,12 @@ path = "tests/main.rs"
 
 [dependencies]
 php-value = { workspace = true }
+psr-log = { workspace = true, optional = true }
+
+[features]
+# `Deprecation::enableWithPsrLogger()`: upstream's composer.json suggests
+# psr/log and does not require it.
+psr-log = ["dep:psr-log"]
 
 [lints]
 workspace = true
@@ -32,6 +38,15 @@ resolver = "3"
 # them together has one php2rust-value and php_value types match.
 [workspace.dependencies]
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "c57d971657cf942ac05d0a09cc379371640c5c9c" }
+
+# psr-log pins its own compatibility-tools rev; this patch gives it the rev
+# above, so Cargo builds one php2rust-value. Cargo refuses a patch to the
+# same URL, so the patch uses the repository's old name, which GitHub
+# redirects to it.
+[patch."https://github.com/php2rust/compatibility-tools"]
+php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style
 # guide's lints (https://google.github.io/styleguide/rustguide.html) shared
