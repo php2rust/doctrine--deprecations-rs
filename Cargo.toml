@@ -30,22 +30,15 @@ workspace = true
 [workspace]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, pinned to a
-# commit. The alias keeps `php_value::` in code. To work on both
-# repositories, override the git source with a local path in an
-# uncommitted .cargo/config.toml (see README.md).
-# The DBAL and ORM ports pin the same URL and rev, so a build that uses
-# them together has one php2rust-value and php_value types match.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The alias keeps
+# `php_value::` in code. To work on both repositories, override the git
+# source with a local path in an uncommitted .cargo/config.toml (see
+# README.md).
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "c57d971657cf942ac05d0a09cc379371640c5c9c" }
-
-# psr-log pins its own compatibility-tools rev; this patch gives it the rev
-# above, so Cargo builds one php2rust-value. Cargo refuses a patch to the
-# same URL, so the patch uses the repository's old name, which GitHub
-# redirects to it.
-[patch."https://github.com/php2rust/compatibility-tools"]
-php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style
