@@ -5,9 +5,11 @@
 
 use std::{fmt, thread};
 
-use php_value::Thrown;
-use php_value::error_handler::{E_ALL, Handler, restore_error_handler, set_error_handler};
-use php2rust_doctrine_deprecations::Deprecation;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_compatibility_tools::value::error_handler::{
+    E_ALL, Handler, restore_error_handler, set_error_handler,
+};
+use php2rs_doctrine_deprecations::Deprecation;
 
 /// A message that must not be formatted.
 struct Unused;

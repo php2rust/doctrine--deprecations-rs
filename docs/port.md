@@ -1,13 +1,13 @@
 # Doctrine Deprecations
 
-Private workspace crate: a port of `doctrine/deprecations` 1.1.6
+A port of `doctrine/deprecations` 1.1.6
 (`d4fe3e6f`). MIT; Doctrine source and tests copyright the Doctrine
 Project. Unofficial, not affiliated with or endorsed by Doctrine.
 
 ```rust
 use std::panic::Location;
 
-use php2rust_doctrine_deprecations::Deprecation;
+use php2rs_doctrine_deprecations::Deprecation;
 
 #[track_caller]
 fn old_function() {

@@ -86,21 +86,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
-name = "php2rust-doctrine-deprecations"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "php2rust-value",
- "psr-log",
+ "getrandom",
+ "jiff",
+]
+
+[[package]]
+name = "php2rs-doctrine-deprecations"
+version = "0.1.0+1.1.6"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
  "serde_json",
 ]
 
 [[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#3aebaafd6b981097909dd89b073db0b40e090801"
+name = "php2rs-php-fig-log"
+version = "0.1.0+3.0.2"
+source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
 dependencies = [
- "getrandom",
- "jiff",
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rust-doctrine-deprecations"
+version = "0.1.0"
+dependencies = [
+ "php2rs-doctrine-deprecations",
 ]
 
 [[package]]
@@ -125,14 +140,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "psr-log"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#3721cc9df129510b33c0ef96d850dcc596824d29"
-dependencies = [
- "php2rust-value",
 ]
 
 [[package]]

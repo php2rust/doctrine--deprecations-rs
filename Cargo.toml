@@ -1,10 +1,17 @@
 [package]
-name = "php2rust-doctrine-deprecations"
-version = "0.1.0"
+name = "php2rs-doctrine-deprecations"
+# This crate's own version, then the version of doctrine/deprecations it ports.
+version = "0.1.0+1.1.6"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/deprecations"
+description = "Port of doctrine/deprecations to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/doctrine--deprecations-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "doctrine", "deprecations"]
+include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
@@ -14,7 +21,7 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 psr-log = { workspace = true, optional = true }
 
 [features]
@@ -31,6 +38,8 @@ workspace = true
 # The package above is the whole workspace, laid out as upstream lays out
 # its repository (src/, tests/).
 [workspace]
+# The old name of this crate, forwarding to it.
+members = ["old-name"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
@@ -40,8 +49,8 @@ resolver = "3"
 # source with a local path in an uncommitted .cargo/config.toml (see
 # README.md).
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+psr-log = { package = "php2rs-php-fig-log", version = "0.1.0", git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust/compatibility-tools, plus the Google Rust style

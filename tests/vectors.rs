@@ -13,10 +13,10 @@
 use std::env;
 use std::sync::{Arc, Mutex};
 
-use php_value::Key;
-use php_value::error_handler::{E_ALL, with_handler};
-use php_value::ops::to_int;
-use php2rust_doctrine_deprecations::Deprecation;
+use php2rs_compatibility_tools::value::Key;
+use php2rs_compatibility_tools::value::error_handler::{E_ALL, with_handler};
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_doctrine_deprecations::Deprecation;
 use psr_log::{Context, ContextValue, LogLevel, LoggerInterface};
 use serde_json::{Value as Json, json};
 

@@ -2,7 +2,7 @@
 //!
 //! Upstream: doctrine/deprecations tests/EnvTest.php
 
-use php2rust_doctrine_deprecations::Deprecation;
+use php2rs_doctrine_deprecations::Deprecation;
 
 use crate::test_case::with_env;
 

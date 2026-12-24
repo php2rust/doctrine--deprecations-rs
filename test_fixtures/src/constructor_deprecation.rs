@@ -2,8 +2,8 @@
 //!
 //! Upstream: none
 
-use php_value::Thrown;
-use php2rust_doctrine_deprecations::Deprecation;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_deprecations::Deprecation;
 
 pub struct ConstructorDeprecation;
 
