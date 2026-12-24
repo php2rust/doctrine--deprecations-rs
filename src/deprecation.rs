@@ -33,8 +33,8 @@ use std::panic::Location;
 use std::sync::Arc;
 use std::{env, path};
 
-use php_value::error_handler::{silence, user_deprecated};
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::error_handler::{silence, user_deprecated};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
 #[cfg(feature = "psr-log")]
 use psr_log::LoggerInterface;
 

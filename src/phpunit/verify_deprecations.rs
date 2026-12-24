@@ -11,7 +11,7 @@
 //!
 //! Upstream: doctrine/deprecations src/PHPUnit/VerifyDeprecations.php
 
-use php_value::{Key, PhpArray, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, ops};
 
 use crate::Deprecation;
 

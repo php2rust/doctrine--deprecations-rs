@@ -1,0 +1,16 @@
+[package]
+name = "php2rust-doctrine-deprecations"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-doctrine-deprecations; use that crate instead"
+
+[features]
+psr-log = ["php2rs-doctrine-deprecations/psr-log"]
+
+[dependencies]
+php2rs-doctrine-deprecations = { path = "..", default-features = false }
+
+[lints]
+workspace = true

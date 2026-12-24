@@ -17,9 +17,11 @@
 
 use std::env;
 
-use php_value::error_handler::{E_ALL, Handler, restore_error_handler, set_error_handler};
-use php_value::{PhpArray, Thrown, php_array};
-use php2rust_doctrine_deprecations::{Deprecation, VerifyDeprecations};
+use php2rs_compatibility_tools::value::error_handler::{
+    E_ALL, Handler, restore_error_handler, set_error_handler,
+};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, php_array};
+use php2rs_doctrine_deprecations::{Deprecation, VerifyDeprecations};
 
 use crate::baz::Baz;
 use crate::constructor_deprecation::ConstructorDeprecation;
@@ -150,7 +152,7 @@ fn testDisableResetsCounts() {
 mod psr_logger {
     use std::sync::{Arc, Mutex};
 
-    use php_value::Value;
+    use php2rs_compatibility_tools::value::Value;
     use psr_log::{Context, ContextValue, LogLevel, LoggerInterface};
 
     use super::{Deprecation, called_by, run};

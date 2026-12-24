@@ -2,8 +2,10 @@
 //!
 //! Upstream: doctrine/deprecations tests/VerifyDeprecationsTest.php
 
-use php_value::error_handler::{E_ALL, Handler, restore_error_handler, set_error_handler};
-use php2rust_doctrine_deprecations::{Deprecation, VerifyDeprecations};
+use php2rs_compatibility_tools::value::error_handler::{
+    E_ALL, Handler, restore_error_handler, set_error_handler,
+};
+use php2rs_doctrine_deprecations::{Deprecation, VerifyDeprecations};
 
 /// `setUp()`, the test and `tearDown()`.
 fn run(test: impl FnOnce(&mut VerifyDeprecations)) {
