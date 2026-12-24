@@ -1,0 +1,17 @@
+upstream file	upstream test	rust test	audit status	notes
+tests/DeprecationTest.php	DeprecationTest::testDeprecation	tests/deprecation_test.rs::testDeprecation	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationCalledFromOutsideInRoot	tests/deprecation_test.rs::testDeprecationCalledFromOutsideInRoot	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutside	tests/deprecation_test.rs::testDeprecationIfCalledFromOutside	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutsideNotTriggeringFromInside	tests/deprecation_test.rs::testDeprecationIfCalledFromOutsideNotTriggeringFromInside	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationIfCalledFromOutsideNotTriggeringFromInsideClass	tests/deprecation_test.rs::testDeprecationIfCalledFromOutsideNotTriggeringFromInsideClass	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTrackByEnv	tests/deprecation_test.rs::testDeprecationTrackByEnv	reviewed	the two halves run in processes of their own: a test cannot change the environment safely
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTriggerByEnv	tests/deprecation_test.rs::testDeprecationTriggerByEnv	reviewed	runs in a process of its own: a test cannot change the environment safely
+tests/DeprecationTest.php	DeprecationTest::testDeprecationTriggeredFromNativeCode	tests/deprecation_test.rs::testDeprecationTriggeredFromNativeCode	reviewed	native code is a call without a second place (docs/differences.md No. 3)
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithIgnoredLink	tests/deprecation_test.rs::testDeprecationWithIgnoredLink	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithIgnoredPackage	tests/deprecation_test.rs::testDeprecationWithIgnoredPackage	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithPsrLogger	tests/deprecation_test.rs::testDeprecationWithPsrLogger	reviewed	stricter: the logger is called exactly once, and the level and link are checked
+tests/DeprecationTest.php	DeprecationTest::testDeprecationWithoutDeduplication	tests/deprecation_test.rs::testDeprecationWithoutDeduplication	reviewed	
+tests/DeprecationTest.php	DeprecationTest::testDisableResetsCounts	tests/deprecation_test.rs::testDisableResetsCounts	reviewed	
+tests/EnvTest.php	EnvTest::testEnvIsTakenIntoAccountWhenCallingEnableTrackingDeprecations	tests/env_test.rs::testEnvIsTakenIntoAccountWhenCallingEnableTrackingDeprecations	reviewed	
+tests/VerifyDeprecationsTest.php	VerifyDeprecationsTest::testExpectDeprecationWithIdentifier	tests/verify_deprecations_test.rs::testExpectDeprecationWithIdentifier	reviewed	
+tests/VerifyDeprecationsTest.php	VerifyDeprecationsTest::testExpectNoDeprecationWithIdentifier	tests/verify_deprecations_test.rs::testExpectNoDeprecationWithIdentifier	reviewed	

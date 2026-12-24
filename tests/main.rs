@@ -7,8 +7,9 @@
 mod behaviour_test;
 mod deprecation_test;
 mod env_test;
-
 mod test_case;
+#[cfg(feature = "psr-log")]
+mod vectors;
 mod verify_deprecations_test;
 
 // test_fixtures, whose paths the deprecations are checked against

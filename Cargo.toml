@@ -22,6 +22,9 @@ psr-log = { workspace = true, optional = true }
 # psr/log and does not require it.
 psr-log = ["dep:psr-log"]
 
+[dev-dependencies]
+serde_json = "1.0.154"
+
 [lints]
 workspace = true
 
