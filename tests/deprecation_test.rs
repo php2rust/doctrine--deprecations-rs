@@ -7,12 +7,9 @@
 //!
 //! Upstream: doctrine/deprecations tests/DeprecationTest.php
 
-#![cfg_attr(
-    feature = "psr-log",
-    expect(
-        clippy::disallowed_types,
-        reason = "the logger is shared with Deprecation (Arc)"
-    )
+#![expect(
+    clippy::disallowed_types,
+    reason = "the logger is shared with Deprecation (Arc), and a count with its handler (Rc)"
 )]
 
 use std::cell::Cell;
