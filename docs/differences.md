@@ -1,7 +1,7 @@
 # Differences from PHP
 
 This is the complete list of the known differences between `php2rs-doctrine-deprecations` and
-`doctrine/deprecations` 1.1.6. Each one has its reason, and the test that fixes the behaviour
+`doctrine/deprecations` 1.2.0. Each one has its reason, and the test that fixes the behaviour
 of the port. "Types" in the last column means that the compiler enforces it.
 
 Review: tests and source compared with the PHP source on 2026-12-24
@@ -10,7 +10,7 @@ Review: tests and source compared with the PHP source on 2026-12-24
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
 | 1 | The state is static properties, which last for one request. | Each thread has its own state. Work that an async runtime moves to another thread is counted there. | One PHP request runs in one thread. The error handler of the compatibility crate works in the same way. | `behaviour_test.rs::each_thread_has_its_own_state` |
-| 2 | `DOCTRINE_DEPRECATIONS` is read from `$_SERVER`, then from `$_ENV`. PHP code, such as a `.env` loader, can set them. | It is read from the environment of the process. | There are no superglobals. | `env_test.rs` |
+| 2 | `DOCTRINE_DEPRECATIONS` and `DOCTRINE_DEPRECATIONS_DEDUPLICATION` are read from `$_SERVER`, then from `$_ENV`. PHP code, such as a `.env` loader, can set them. | They are read from the environment of the process. | There are no superglobals. | `env_test.rs` |
 | 3 | `debug_backtrace()` finds the place that called the deprecated function. | The deprecated function gives that place to `trigger_called_by()`, usually with `#[track_caller]`. Without it, the message has `native code:0`. | Rust has no backtrace that a release build can rely on. | `deprecation_test.rs::testDeprecationTriggeredFromNativeCode` |
 | 4 | `triggerIfCalledFromOutside()` searches for `/vendor/<package>/` in the PHP file path. | It searches for the same directories in the Rust source path. A Rust crate is not installed there, so a port normally uses `trigger()`. | Cargo has no `vendor/<package>` directory by default. | `deprecation_test.rs::testDeprecationIfCalledFromOutside` |
 | 5 | The path search needs a separator before `vendor` or `tests`. | It compares directory names, so a relative path such as `tests/a.rs` also matches. On Windows, both separators count. | The Rust compiler records relative paths, and mixes separators on Windows. | `deprecation_test.rs::testDeprecationIfCalledFromOutside` |

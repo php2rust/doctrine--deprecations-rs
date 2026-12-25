@@ -1,7 +1,7 @@
 [package]
 name = "php2rs-doctrine-deprecations"
 # This crate's own version, then the version of doctrine/deprecations it ports.
-version = "0.1.0+1.1.6"
+version = "0.1.0+1.2.0"
 edition = "2024"
 license = "MIT"
 # Not published before the owner's decision.
