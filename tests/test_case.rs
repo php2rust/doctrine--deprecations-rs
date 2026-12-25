@@ -9,8 +9,9 @@ use std::env;
 use std::panic::Location;
 use std::process::Command;
 
-/// The variable the library reads.
+/// The variables the library reads.
 pub const VARIABLE: &str = "DOCTRINE_DEPRECATIONS";
+pub const DEDUPLICATION: &str = "DOCTRINE_DEPRECATIONS_DEDUPLICATION";
 
 /// The place the test case calls a test from: a line of this file.
 #[track_caller]
@@ -38,16 +39,16 @@ pub fn assert_string_matches_format(format: &str, string: &str) {
     assert!(rest.is_empty(), "{string:?} does not match {format:?}");
 }
 
-/// Runs `test` with the variable set to `value`: the test `name` of this
+/// Runs `test` with `variable` set to `value`: the test `name` of this
 /// binary again, in a process that has it.
-pub fn with_env(name: &str, value: &str, test: impl FnOnce()) {
-    if env::var(VARIABLE).is_ok_and(|current| current == value) {
+pub fn with_env(name: &str, variable: &str, value: &str, test: impl FnOnce()) {
+    if env::var(variable).is_ok_and(|current| current == value) {
         test();
         return;
     }
     let output = Command::new(env::current_exe().unwrap())
         .args(["--exact", name, "--nocapture"])
-        .env(VARIABLE, value)
+        .env(variable, value)
         .output()
         .unwrap();
     let stdout = String::from_utf8_lossy(&output.stdout);

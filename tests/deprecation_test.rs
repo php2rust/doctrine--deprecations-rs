@@ -7,15 +7,14 @@
 //!
 //! Upstream: doctrine/deprecations tests/DeprecationTest.php
 
-#![cfg_attr(
-    feature = "psr-log",
-    expect(
-        clippy::disallowed_types,
-        reason = "the logger is shared with Deprecation (Arc)"
-    )
+#![expect(
+    clippy::disallowed_types,
+    reason = "the logger is shared with Deprecation (Arc), and a count with its handler (Rc)"
 )]
 
+use std::cell::Cell;
 use std::env;
+use std::rc::Rc;
 
 use php2rs_compatibility_tools::value::error_handler::{
     E_ALL, Handler, restore_error_handler, set_error_handler,
@@ -27,7 +26,9 @@ use crate::baz::Baz;
 use crate::constructor_deprecation::ConstructorDeprecation;
 use crate::foo::Foo;
 use crate::root_deprecation::RootDeprecation;
-use crate::test_case::{VARIABLE, assert_string_matches_format, called_by, with_env};
+use crate::test_case::{
+    DEDUPLICATION, VARIABLE, assert_string_matches_format, called_by, with_env,
+};
 
 /// `setUp()` with the trait's `#[Before]`, the test, and its `#[After]`.
 fn run(test: impl FnOnce(&mut VerifyDeprecations)) {
@@ -318,7 +319,7 @@ fn testDeprecationTrackByEnv() {
         assert_eq!(0, Deprecation::get_unique_triggered_deprecations_count());
     }
 
-    with_env(name, "track", || {
+    with_env(name, VARIABLE, "track", || {
         Deprecation::reset();
         Deprecation::trigger("Foo", name, "message").unwrap();
         assert_eq!(1, Deprecation::get_unique_triggered_deprecations_count());
@@ -328,7 +329,7 @@ fn testDeprecationTrackByEnv() {
 #[test]
 fn testDeprecationTriggerByEnv() {
     let name = "deprecation_test::testDeprecationTriggerByEnv";
-    with_env(name, "trigger", || {
+    with_env(name, VARIABLE, "trigger", || {
         Deprecation::reset();
         expect_error_handler(
             &format!(
@@ -363,5 +364,58 @@ fn testDeprecationTriggeredFromNativeCode() {
         new_instance().unwrap();
         assert_eq!(1, Deprecation::get_unique_triggered_deprecations_count());
         restore_error_handler();
+    });
+}
+
+/// Triggers the same deprecation three times: how many reach the error
+/// handler.
+fn error_count_of_three(message: &str) -> usize {
+    let error_count = Rc::new(Cell::new(0));
+    let handled = Rc::clone(&error_count);
+    set_error_handler(
+        Some(Handler::new(move |_| {
+            handled.set(handled.get() + 1);
+            Ok(true)
+        })),
+        E_ALL,
+    );
+
+    for _ in 0..3 {
+        Deprecation::trigger(
+            "doctrine/orm",
+            "https://github.com/doctrine/deprecations/issues/123",
+            message,
+        )
+        .unwrap();
+    }
+    restore_error_handler();
+    error_count.get()
+}
+
+#[test]
+fn testDeprecationWithoutDeduplicationByEnv() {
+    let name = "deprecation_test::testDeprecationWithoutDeduplicationByEnv";
+    with_env(name, DEDUPLICATION, "false", || {
+        run(|_| {
+            Deprecation::enable_with_trigger_error();
+
+            assert_eq!(
+                3,
+                error_count_of_three("this is deprecated from env test"),
+                "Expected 3 deprecation warnings to be triggered"
+            );
+            assert_eq!(3, Deprecation::get_unique_triggered_deprecations_count());
+        });
+    });
+}
+
+#[test]
+fn testDeprecationWithDeduplicationEnabledByDefault() {
+    run(|_| {
+        Deprecation::enable_with_trigger_error();
+
+        // With deduplication enabled (default), only first should trigger
+        assert_eq!(1, error_count_of_three("this is deprecated default test"));
+        assert_eq!(3, Deprecation::get_unique_triggered_deprecations_count());
     });
 }

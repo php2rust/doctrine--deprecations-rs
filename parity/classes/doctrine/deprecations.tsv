@@ -1,3 +1,3 @@
-# doctrine/deprecations at d4fe3e6fd9bb9e72557a19674f44d8ac7db4c6ca: upstream file	classes	code lines	status	rust files
-src/Deprecation.php	Deprecation	186	ported	src/deprecation.rs
+# doctrine/deprecations at d2e16653a734c8784c1851ad68b02f997b53ca82: upstream file	classes	code lines	status	rust files
+src/Deprecation.php	Deprecation	194	ported	src/deprecation.rs
 src/PHPUnit/VerifyDeprecations.php	VerifyDeprecations	48	ported	src/phpunit/verify_deprecations.rs

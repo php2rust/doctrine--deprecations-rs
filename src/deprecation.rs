@@ -54,7 +54,8 @@ struct State {
     /// `$triggeredDeprecations`: the count of each link.
     triggered_deprecations: PhpArray,
     ignored_links: HashSet<String>,
-    deduplication: bool,
+    /// `$deduplication`: `None` until the environment is read.
+    deduplication: Option<bool>,
 }
 
 impl State {
@@ -66,13 +67,20 @@ impl State {
             ignored_packages: HashSet::new(),
             triggered_deprecations: PhpArray::new(),
             ignored_links: HashSet::new(),
-            deduplication: true,
+            deduplication: None,
         }
     }
 
     /// `self::$type ?? self::getTypeFromEnv()`.
     fn r#type(&mut self) -> u8 {
         *self.r#type.get_or_insert_with(type_from_env)
+    }
+
+    /// `self::$deduplication ?? self::getDeduplicationFromEnv()`.
+    fn deduplication(&mut self) -> bool {
+        *self
+            .deduplication
+            .get_or_insert_with(deduplication_from_env)
     }
 
     /// Counts a trigger of `link`; whether it goes to the backend.
@@ -84,7 +92,7 @@ impl State {
         let count = self.count_of(link) + 1;
         self.triggered_deprecations.insert(link, Value::Int(count));
 
-        if self.deduplication && count > 1 {
+        if self.deduplication() && count > 1 {
             return false;
         }
 
@@ -109,6 +117,15 @@ fn type_from_env() -> u8 {
         Ok("track") => TYPE_TRACK_DEPRECATIONS,
         _ => TYPE_NONE,
     }
+}
+
+/// The value of `getDeduplicationFromEnv()`, from
+/// `DOCTRINE_DEPRECATIONS_DEDUPLICATION`.
+fn deduplication_from_env() -> bool {
+    !matches!(
+        env::var("DOCTRINE_DEPRECATIONS_DEDUPLICATION").as_deref(),
+        Ok("false" | "0")
+    )
 }
 
 /// The names between the separators of a path, without the parents that a
@@ -322,7 +339,7 @@ impl Deprecation {
 
     /// `withoutDeduplication()`.
     pub fn without_deduplication() {
-        STATE.with_borrow_mut(|state| state.deduplication = false);
+        STATE.with_borrow_mut(|state| state.deduplication = Some(false));
     }
 
     /// `disable()`: the counts are set to 0, their links stay.
@@ -331,7 +348,7 @@ impl Deprecation {
         drop(STATE.with_borrow_mut(|state| state.logger.take()));
         STATE.with_borrow_mut(|state| {
             state.r#type = Some(TYPE_NONE);
-            state.deduplication = true;
+            state.deduplication = None;
             state.ignored_links.clear();
             let links: Vec<Key> = state.triggered_deprecations.keys().cloned().collect();
             for link in links {
