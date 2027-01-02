@@ -3,7 +3,7 @@
 //! counted, `trigger_error()`, a PSR-3 logger).
 //!
 //! PHP's static properties are state of one request. Here they are state
-//! of the thread, as the error handler of `php_value` is.
+//! of the thread, as the error handler of php2rs-compatibility-tools is.
 //!
 //! `debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)` is two places: where
 //! the deprecation is triggered (the caller of [`Deprecation::trigger`],
@@ -317,7 +317,8 @@ impl Deprecation {
         STATE.with_borrow_mut(|state| state.r#type = Some(state.r#type() | r#type));
     }
 
-    /// `enableTrackingDeprecations()`.
+    /// `enableTrackingDeprecations()`: counts the deprecations by their link,
+    /// for [`Self::get_triggered_deprecations`].
     pub fn enable_tracking_deprecations() {
         Self::enable(TYPE_TRACK_DEPRECATIONS);
     }
@@ -337,7 +338,8 @@ impl Deprecation {
         drop(replaced);
     }
 
-    /// `withoutDeduplication()`.
+    /// `withoutDeduplication()`: reports a deprecation each time, not only the
+    /// first time.
     pub fn without_deduplication() {
         STATE.with_borrow_mut(|state| state.deduplication = Some(false));
     }
@@ -357,12 +359,14 @@ impl Deprecation {
         });
     }
 
-    /// `ignorePackage($packageName)`.
+    /// `ignorePackage($packageName)`: does not report the deprecations of this
+    /// package. They are still counted.
     pub fn ignore_package(package_name: &str) {
         STATE.with_borrow_mut(|state| state.ignored_packages.insert(package_name.to_owned()));
     }
 
-    /// `ignoreDeprecations(...$links)`.
+    /// `ignoreDeprecations(...$links)`: does not report or count the
+    /// deprecations with these links.
     pub fn ignore_deprecations(links: &[&str]) {
         STATE.with_borrow_mut(|state| {
             state
@@ -384,7 +388,8 @@ impl Deprecation {
         STATE.with_borrow(|state| state.triggered_deprecations.clone())
     }
 
-    /// `getTriggeredDeprecations()[$link] ?? 0`.
+    /// `getTriggeredDeprecations()[$link] ?? 0`: how many times the deprecation
+    /// with this link was triggered.
     #[must_use]
     pub fn count(link: &str) -> i64 {
         STATE.with_borrow(|state| state.count_of(link))
