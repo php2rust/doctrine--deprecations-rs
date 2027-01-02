@@ -4,7 +4,26 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# doctrine--deprecations-rs
+# php2rs-doctrine-deprecations
+
+An unofficial Rust port of
+[doctrine/deprecations](https://github.com/doctrine/deprecations) 1.2.0:
+counts and reports the use of deprecated functions, one time for each link.
+
+[Documentation](https://docs.rs/php2rs-doctrine-deprecations) ·
+[Source](https://github.com/php2rust/doctrine--deprecations-rs) ·
+[Original PHP package](https://github.com/doctrine/deprecations)
+
+```toml
+[dependencies]
+php2rs-doctrine-deprecations = "0.1.0"
+```
+
+- [What is ported, with an example](docs/port.md)
+- [The differences from PHP](docs/differences.md)
+
+Not affiliated with or endorsed by the Doctrine Project. See LICENSE and
+LICENSE-UPSTREAM for the MIT licenses and copyright notices.
 
 ## Purpose
 
@@ -20,8 +39,3 @@ packages.** They provide building blocks for converting applications to Rust;
 they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
-
-An unofficial partial Rust port of [doctrine/deprecations](https://github.com/doctrine/deprecations). The upstream revision and current scope are recorded in `parity/packages.tsv` and the [port notes](docs/port.md).
-
-Not affiliated with or endorsed by the Doctrine Project. See LICENSE and LICENSE-UPSTREAM for the MIT licenses and copyright notices.
-

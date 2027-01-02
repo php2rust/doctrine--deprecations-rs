@@ -3,18 +3,23 @@ name = "php2rs-doctrine-deprecations"
 # This crate's own version, then the version of doctrine/deprecations it ports.
 version = "0.1.0+1.2.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/deprecations to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of doctrine/deprecations: counts and reports the use of deprecated functions, one time for each link. Part of https://php2rust.io. Source: https://github.com/php2rust/doctrine--deprecations-rs. Original: https://github.com/doctrine/deprecations"
 repository = "https://github.com/php2rust/doctrine--deprecations-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "doctrine", "deprecations"]
+categories = ["development-tools::debugging"]
 include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
+
+[package.metadata.docs.rs]
+all-features = true
 
 [[test]]
 name = "integration"
